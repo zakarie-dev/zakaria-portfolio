@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal — Dashboard</title>
+<style>
+  :root { --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --accent:#0f6bff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: Helvetica, Arial, sans-serif; color:var(--ink); background:#f3f4f6; -webkit-font-smoothing:antialiased; }
+  header { background:#0f172a; color:#fff; }
+  header .inner { max-width:1080px; margin:0 auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; }
+  .logo .box { width:34px; height:34px; border-radius:8px; background:var(--accent); display:flex; align-items:center; justify-content:center; font-size:1rem; }
+  header nav { display:flex; gap:8px; }
+  header nav a { color:#cbd5e1; text-decoration:none; font-size:.9rem; padding:7px 12px; border-radius:6px; }
+  header nav a:hover, header nav a.active { background:rgba(255,255,255,.12); color:#fff; }
+  .user { font-size:.85rem; color:#cbd5e1; }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 24px; }
+  h1 { font-size:1.4rem; margin-bottom:4px; }
+  .sub { color:var(--muted); font-size:.92rem; margin-bottom:24px; }
+  .stat-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; margin-bottom:28px; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px; }
+  .stat .k { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .stat .v { font-size:1.6rem; font-weight:800; margin-top:8px; }
+  .stat .v.green { color:#059669; } .stat .v.red { color:#dc2626; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:10px; padding:20px 22px; margin-bottom:20px; }
+  .panel h2 { font-size:1rem; margin-bottom:14px; }
+  table { width:100%; border-collapse:collapse; }
+  th { text-align:left; font-size:.75rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding:8px 10px; border-bottom:1px solid var(--line); }
+  td { padding:11px 10px; font-size:.92rem; border-bottom:1px solid #f3f4f6; }
+  tr:last-child td { border-bottom:0; }
+  .badge { display:inline-block; font-size:.74rem; font-weight:700; padding:3px 10px; border-radius:20px; }
+  .badge.paid { background:#ecfdf5; color:#059669; }
+  .badge.due { background:#fef3c7; color:#b45309; }
+  .badge.late { background:#fee2e2; color:#dc2626; }
+  .btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; padding:10px 18px; border-radius:6px; font-size:.9rem; margin-right:8px; }
+  .btn:hover { background:var(--accent); }
+  .btn.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  footer { text-align:center; color:var(--muted); font-size:.82rem; padding:24px; }
+  @media (max-width:640px) { .wrap { padding:20px 16px; } header nav a span.label { display:none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="logo"><div class="box">E</div> E-Buug Client Portal</div>
+    <nav>
+      <a href="#" class="active">Overview</a>
+      <a href="#">Payments</a>
+      <a href="#">Loans</a>
+      <a href="#">Support</a>
+    </nav>
+    <div class="user" id="userTag"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Welcome back<span id="nameHi"></span></h1>
+  <div class="sub">Here&rsquo;s your account at a glance.</div>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="k">Outstanding Balance</div><div class="v red">$1,240.00</div></div>
+    <div class="stat"><div class="k">Payment Due</div><div class="v">$180.00</div></div>
+    <div class="stat"><div class="k">Payments This Month</div><div class="v green">3</div></div>
+    <div class="stat"><div class="k">Active Loan</div><div class="v">ABC-2201</div></div>
+  </div>
+
+  <div class="panel">
+    <h2>Recent Payments</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Aug 10, 2026</td><td>Weekly instalment — Loan ABC-2201</td><td>$60.00</td><td><span class="badge paid">Paid</span></td></tr>
+        <tr><td>Aug 03, 2026</td><td>Weekly instalment — Loan ABC-2201</td><td>$60.00</td><td><span class="badge paid">Paid</span></td></tr>
+        <tr><td>Jul 27, 2026</td><td>Weekly instalment — Loan ABC-2201</td><td>$60.00</td><td><span class="badge paid">Paid</span></td></tr>
+        <tr><td>Jul 20, 2026</td><td>Weekly instalment — Loan ABC-2201</td><td>$60.00</td><td><span class="badge late">Late</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Upcoming Payment</h2>
+    <table>
+      <thead><tr><th>Due Date</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Aug 17, 2026</td><td>Weekly instalment — Loan ABC-2201</td><td>$60.00</td><td><span class="badge due">Due soon</span></td></tr>
+        <tr><td>Aug 24, 2026</td><td>Weekly instalment — Loan ABC-2201</td><td>$60.00</td><td><span class="badge due">Scheduled</span></td></tr>
+        <tr><td>Aug 31, 2026</td><td>Weekly instalment — Loan ABC-2201</td><td>$60.00</td><td><span class="badge due">Scheduled</span></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px; font-size:.9rem; color:var(--muted);">This is a demo dashboard. Connect it to your real E-Buug backend to show live balances, loans, and payments.</p>
+  </div>
+
+  <a class="btn" href="#">Make a Payment</a>
+  <a class="btn ghost" href="login.html">Sign out</a>
+</div>
+
+<footer>Demo Client Portal — E-Buug Fintech &copy; <span id="year"></span></footer>
+
+<script>
+  var user = sessionStorage.getItem('portalUser') || 'Client';
+  document.getElementById('nameHi').textContent = ', ' + user;
+  document.getElementById('userTag').textContent = user + ' · ' + (new Date().getFullYear());
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal — Login</title>
+<style>
+  :root { --ink:#1c1c1c; --muted:#6a6a6a; --line:#e4e4e4; --accent:#0f6bff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family: Helvetica, Arial, sans-serif; color:var(--ink); background:#0f172a; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .card { width:100%; max-width:420px; background:#fff; border-radius:10px; padding:40px 36px; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+  .brand { text-align:center; margin-bottom:26px; }
+  .brand .logo { width:52px; height:52px; margin:0 auto 12px; border-radius:12px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.3rem; }
+  .brand h1 { font-size:1.35rem; }
+  .brand p { color:var(--muted); font-size:.9rem; margin-top:4px; }
+  label { display:block; font-size:.8rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin:16px 0 6px; color:#333; }
+  input { width:100%; padding:12px 14px; border:1px solid #cbd5e1; border-radius:6px; font-size:1rem; }
+  input:focus { outline:2px solid var(--accent); border-color:transparent; }
+  button { width:100%; margin-top:22px; padding:13px; background:var(--ink); color:#fff; border:0; border-radius:6px; font-size:1rem; cursor:pointer; }
+  button:hover { background:var(--accent); }
+  .hint { margin-top:18px; text-align:center; font-size:.82rem; color:var(--muted); background:#f1f5f9; border-radius:6px; padding:12px; }
+  .hint code { background:#fff; border:1px solid var(--line); padding:1px 6px; border-radius:4px; }
+  .err { display:none; margin-top:14px; text-align:center; color:#dc2626; font-size:.88rem; }
+  .back { display:block; text-align:center; margin-top:20px; font-size:.85rem; color:var(--muted); text-decoration:none; }
+  .back:hover { color:var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="brand">
+    <div class="logo">E</div>
+    <h1>E-Buug Client Portal</h1>
+    <p>Sign in to manage your accounts and payments</p>
+  </div>
+
+  <form id="loginForm">
+    <label for="email">Email or Phone</label>
+    <input id="email" name="email" type="text" placeholder="client@company.com or +252..." autocomplete="username" required>
+
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+
+    <button type="submit">Sign In</button>
+
+    <div class="err" id="err">Please enter a valid email/phone and password.</div>
+
+    <div class="hint">Demo — any email and password work: e.g. <code>ali@teeshop.so</code> / <code>demo123</code></div>
+  </form>
+
+  <a class="back" href="index.html">&larr; Back to site</a>
+</div>
+
+<script>
+  var form = document.getElementById('loginForm');
+  var err = document.getElementById('err');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value.trim();
+    if (!email || !password) {
+      err.style.display = 'block';
+      return;
+    }
+    sessionStorage.setItem('portalUser', email.split('@')[0] || email);
+    window.location.href = 'dashboard.html';
+  });
+</script>
+
+</body>
+</html>
